@@ -315,6 +315,7 @@ main {
 }
 
 .hero {
+  /* svh（Small Viewport Height）を使うことで、スマホのアドレスバー表示中でも画面からはみ出さないようにする */
   height: calc(100svh - 72px);
   background-image: url(../images/hero-bg.png);
   background-position: center center;
@@ -586,6 +587,7 @@ main {
   justify-content: center;
   text-align: center;
   font-size: 14px;
+  /* 24頂点の多角形カットで、バッジ風のギザギザ円を描画する */
   clip-path: polygon(100% 50%,89.6% 60.61%,93.3% 75%,78.99% 78.99%,75% 93.3%,60.61% 89.6%,50% 100%,39.39% 89.6%,25% 93.3%,21.01% 78.99%,6.7% 75%,10.4% 60.61%,0% 50%,10.4% 39.39%,6.7% 25%,21.01% 21.01%,25% 6.7%,39.39% 10.4%,50% 0%,60.61% 10.4%,75% 6.7%,78.99% 21.01%,93.3% 25%,89.6% 39.39%);
 }
 
@@ -962,7 +964,7 @@ small {
   max-width: 42em;
 }
 
-/* 下層ページの先頭セクションの上余白を適切な広さに調整 */
+/* 下層ページ（#top以外）のみ、ページヘッダー帯直下の先頭セクションの上余白を詰める */
 body:not(#top) main .wrapper > section:first-child {
   margin-top: 50px;
 }
@@ -1006,7 +1008,7 @@ body:not(#top) main .wrapper > section:first-child {
   margin-top: 48px;
 }
 
-/* 引用ブロック（doctor.html の太宰治・ナイチンゲールの言葉） */
+/* 引用ブロック（doctor/index.html の太宰治・ナイチンゲールの言葉） */
 .section-text blockquote {
   margin-block: 24px;
   padding: 20px 24px;
@@ -1016,7 +1018,7 @@ body:not(#top) main .wrapper > section:first-child {
   font-family: var(--font-serif);
 }
 
-/* --- 医師・スタッフ紹介（doctor.html） --- */
+/* --- 医師・スタッフ紹介（doctor/index.html） --- */
 .doctor-career {
   margin-top: 60px;
   background-color: rgba(255, 255, 255, 0.6);
@@ -1031,13 +1033,13 @@ body:not(#top) main .wrapper > section:first-child {
   }
 }
 
-/* --- 院内の様子・設備（facility.html） --- */
+/* --- 院内の様子・設備（facility/index.html） --- */
 /* ギャラリー一覧の下にある診察室案内の余白 */
 #facility-details .concept + .section-text {
   margin-top: 60px;
 }
 
-/* --- 当クリニックの特徴（features.html） --- */
+/* --- 当クリニックの特徴（features/index.html） --- */
 /* 6つの症状解説ボックス：スマホでは縦並び、PCではFlexboxで2列カード配置 */
 #symptoms-detail .section-text {
   display: flex;
@@ -1095,7 +1097,7 @@ body:not(#top) main .wrapper > section:first-child {
   margin-bottom: 6px;
 }
 
-/* --- 受診される皆様へ（to-patients.html） --- */
+/* --- 受診される皆様へ（to-patients/index.html） --- */
 /* 保険証・持ち物リストの装飾 */
 #insurance .section-text ul {
   display: flex;
@@ -1115,7 +1117,7 @@ body:not(#top) main .wrapper > section:first-child {
   font-size: 17px;
 }
 
-/* --- よくあるご質問（faq.html） --- */
+/* --- よくあるご質問（faq/index.html） --- */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -1146,7 +1148,7 @@ body:not(#top) main .wrapper > section:first-child {
 
 
 /* ===================================================
-  12. お問合せ・ご予約フォーム設定（form.html）
+  12. お問合せ・ご予約フォーム設定（form/index.html）
 =================================================== */
 .form-notice {
   background-color: rgba(255, 255, 255, 0.6);

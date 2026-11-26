@@ -1,19 +1,40 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 1. 最優先の基本設定 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>よくあるご質問 - MentalClinic KelpForest</title>
+
+  <!-- 2. 外部接続の事前準備 ＆ JSの先行ダウンロード（defer） -->
   <script src="../js/common.js" defer></script>
+
+  <!-- 3. スタイルシート（外部フォント・ライブラリ → 自分のCSSの順） -->
   <link rel="stylesheet" href="../css/style.css">
+
+  <!-- 4. ページ情報・ブラウザ制御 -->
   <meta name="description" content="受診の目安や対象年齢、初診の所要時間、保険診療の費用・自立支援医療制度、お薬や漢方治療、プライバシー保護や診断書など、よくあるご質問にお答えします。">
+  <meta name="theme-color" content="#E6F0F5">
+  <!-- 提出・演習用のため検索エンジン除外（公開時はコメントアウトまたは削除） -->
   <meta name="robots" content="noindex,nofollow">
   <meta name="format-detection" content="telephone=no">
-  <link rel="icon" href="../images/favicon.ico" sizes="any">
+
+  <!-- 5. ファビコン -->
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+
+  <!-- 6. OGP設定（公開時にURL・画像を確定させて有効化） -->
+  <!--
+  <meta property="og:title" content="よくあるご質問 - MentalClinic KelpForest">
+  <meta property="og:description" content="受診の目安や対象年齢、初診の所要時間、費用・制度、お薬やプライバシー保護など、よくあるご質問にお答えします。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://example.com/faq/">
+  <meta property="og:image" content="https://example.com/images/facility-aquarium.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  -->
 </head>
 
 <body id="faq">
-  <!-- 共通SVGアイコン定義（羅針盤） -->
+  <!-- ▼ SVG共通部品の定義（画面には直接表示されない / パンくずの羅針盤アイコン） -->
   <svg style="display: none;" aria-hidden="true">
     <symbol id="icon-compass" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
@@ -22,11 +43,13 @@
     </symbol>
   </svg>
 
+  <!-- ▼ ヘッダー（下層ページではページタイトルをh1にするためロゴはdiv） -->
   <header>
     <div class="wrapper header-inner">
       <div class="header-logo">
         <a href="../index.html"><img src="../images/logo.png" alt="メンタルクリニック ケルプフォレスト"></a>
       </div>
+      <!-- グローバルナビゲーション（現在ページに is-active を付与） -->
       <nav class="global-nav">
         <ul class="global-nav-list">
           <li><a href="../doctor/index.html">医師・スタッフ</a></li>
@@ -37,6 +60,7 @@
           <li><a href="../form/index.html" class="link-button reserve">お問合せ・ご予約</a></li>
         </ul>
       </nav>
+      <!-- スマホ用メニュー開閉ボタン -->
       <button type="button" class="menu-btn" aria-label="メニューを開く">
         <img class="open-btn" src="../images/icon-menu-open.svg" alt="メニューを開く">
         <img class="close-btn" src="../images/icon-menu-close.svg" alt="メニューを閉じる">
@@ -44,7 +68,9 @@
     </div>
   </header>
 
+  <!-- ▼ メインコンテンツ -->
   <main>
+    <!-- 下層ページヘッダー帯（パンくずリスト＋ページタイトル） -->
     <div class="page-header page-header--faq">
       <div class="wrapper">
         <nav class="breadcrumb" aria-label="パンくずリスト">
@@ -184,10 +210,12 @@
     </div>
   </main>
 
+  <!-- ページトップへ戻るボタン（js/common.jsでスムーススクロール制御） -->
   <a href="#faq" class="page-top" id="js-pagetop">
     <img src="../images/back-to-top.png" alt="ページトップへ戻る">
   </a>
 
+  <!-- ▼ フッター -->
   <footer>
     <div class="wrapper footer-container">
       <div class="footer-left">
