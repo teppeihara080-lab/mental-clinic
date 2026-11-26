@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お問合せ・ご予約フォーム - MentalClinic KelpForest</title>
+  <script src="../js/common.js" defer></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <meta name="description" content="メンタルクリニック ケルプフォレストの初診ご予約・お問い合わせフォームです。ご本人様はもちろん、ご家族・保護者の方からのご相談も承っております。">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="../images/favicon.ico" sizes="any">
+</head>
+
+<body id="form">
+  <!-- 共通SVGアイコン定義（羅針盤） -->
+  <svg style="display: none;" aria-hidden="true">
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+      <polygon points="15.8,8.2 13.6,13.6 8.2,15.8 10.4,10.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></polygon>
+      <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrapper header-inner">
+      <div class="header-logo">
+        <a href="../index.html"><img src="../images/logo.png" alt="メンタルクリニック ケルプフォレスト"></a>
+      </div>
+      <nav class="global-nav">
+        <ul class="global-nav-list">
+          <li><a href="../doctor/index.html">医師・スタッフ</a></li>
+          <li><a href="../features/index.html">当院の特徴</a></li>
+          <li><a href="../to-patients/index.html">受診される方へ</a></li>
+          <li><a href="../facility/index.html">院内の様子</a></li>
+          <li><a href="../faq/index.html">よくあるご質問</a></li>
+          <li><a href="../form/index.html" class="link-button reserve is-active" aria-current="page">お問合せ・ご予約</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="menu-btn" aria-label="メニューを開く">
+        <img class="open-btn" src="../images/icon-menu-open.svg" alt="メニューを開く">
+        <img class="close-btn" src="../images/icon-menu-close.svg" alt="メニューを閉じる">
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header page-header--form">
+      <div class="wrapper">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol class="breadcrumb-list">
+            <li>
+              <svg class="breadcrumb-icon" width="16" height="16" aria-hidden="true"><use href="#icon-compass"></use></svg>
+              <a href="../index.html">ホーム</a>
+            </li>
+            <li><span aria-current="page">お問合せ・ご予約フォーム</span></li>
+          </ol>
+        </nav>
+        <h1 class="page-header-title">
+          <span class="en">Contact &amp; Reservation</span>
+          <span class="ja">お問合せ・ご予約フォーム</span>
+        </h1>
+        <p class="page-header-lead">初診のご予約や受診に関するご相談を承っております。診療日2〜3日以内に折り返しご連絡いたします。</p>
+      </div>
+    </div>
+
+    <div class="wrapper">
+      <!-- フォーム導入・ご案内 -->
+      <section id="form-section">
+        <h2 class="section-title">
+          <span class="en">Form</span>
+          <span class="ja">入力フォーム</span>
+        </h2>
+
+        <div class="section-text">
+          <p>
+            初診のご予約や、受診に関するご不明点・ご相談は以下のフォームより承っております。<br>
+            内容を確認のうえ、クリニックの診療日2〜3日以内にスタッフより折り返しご連絡いたします。
+          </p>
+          <ul class="notice-list form-notice">
+            <li>※当日のご予約や、お急ぎのご連絡、再診の日程変更につきましては、お電話（<strong>093-XXX-XXXX</strong>）にてお願いいたします。</li>
+            <li>※ご入力いただいた個人情報は、ご予約の手続きおよびお問い合わせへの回答以外の目的では一切使用いたしません。</li>
+          </ul>
+        </div>
+
+        <!-- 入力フォーム本体 -->
+        <form action="#" method="post" class="contact-form">
+          <!-- お問い合わせ種別 -->
+          <div class="form-item">
+            <div class="form-label">
+              <label>お問い合わせ種別</label>
+              <span class="badge required">必須</span>
+            </div>
+            <div class="form-input radio-group">
+              <label class="radio-label">
+                <input type="radio" name="inquiry_type" value="初診のご予約希望" checked>
+                <span>初診のご予約希望</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="inquiry_type" value="ご家族からのご相談">
+                <span>ご家族・保護者の方からのご相談</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="inquiry_type" value="その他のお問い合わせ">
+                <span>受診や制度に関するお問い合わせ</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- お名前 -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="name">お名前</label>
+              <span class="badge required">必須</span>
+            </div>
+            <div class="form-input">
+              <input type="text" id="name" name="name" placeholder="例：海森 太郎" required>
+            </div>
+          </div>
+
+          <!-- フリガナ -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="kana">フリガナ</label>
+              <span class="badge required">必須</span>
+            </div>
+            <div class="form-input">
+              <input type="text" id="kana" name="kana" placeholder="例：ウミモリ タロウ" required>
+            </div>
+          </div>
+
+          <!-- ご年齢（受診される方） -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="age">受診される方のご年齢</label>
+              <span class="badge optional">任意</span>
+            </div>
+            <div class="form-input">
+              <select id="age" name="age">
+                <option value="">選択してください</option>
+                <option value="小学生（高学年）">小学生（高学年）</option>
+                <option value="中学生">中学生</option>
+                <option value="高校生">高校生</option>
+                <option value="18歳〜20代">18歳〜20代</option>
+                <option value="30代">30代</option>
+                <option value="40代">40代</option>
+                <option value="50代">50代</option>
+                <option value="60代以上">60代以上</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 電話番号 -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="tel">お電話番号</label>
+              <span class="badge required">必須</span>
+            </div>
+            <div class="form-input">
+              <input type="tel" id="tel" name="tel" placeholder="例：090-0000-0000" required>
+            </div>
+          </div>
+
+          <!-- メールアドレス -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="email">メールアドレス</label>
+              <span class="badge required">必須</span>
+            </div>
+            <div class="form-input">
+              <input type="email" id="email" name="email" placeholder="例：info@example.com" required>
+            </div>
+          </div>
+
+          <!-- ご希望の連絡方法 -->
+          <div class="form-item">
+            <div class="form-label">
+              <label>折り返しのご連絡方法</label>
+              <span class="badge optional">任意</span>
+            </div>
+            <div class="form-input radio-group">
+              <label class="radio-label">
+                <input type="radio" name="contact_method" value="どちらでも可" checked>
+                <span>どちらでも可</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="contact_method" value="メール希望">
+                <span>メールを希望</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="contact_method" value="電話希望">
+                <span>お電話を希望</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 初診ご希望日時 -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="preferred-date">初診ご希望日時<br><small>（※ご予約希望の方）</small></label>
+              <span class="badge optional">任意</span>
+            </div>
+            <div class="form-input date-time-group">
+              <input type="date" id="preferred-date" name="preferred_date" aria-label="ご希望日">
+              <select name="preferred_time" aria-label="ご希望時間帯">
+                <option value="">時間帯を選択</option>
+                <option value="午前（9:30〜13:30）">午前（9:30〜13:30）</option>
+                <option value="午後（15:00〜18:00）">午後（15:00〜18:00）</option>
+                <option value="いつでも可">いつでも可</option>
+              </select>
+              <p class="form-help">※水曜・日曜・祝日は休診日となります。第2希望などがある場合は下の欄にご記入ください。</p>
+            </div>
+          </div>
+
+          <!-- ご相談内容 -->
+          <div class="form-item">
+            <div class="form-label">
+              <label for="message-text">ご相談内容・現在の症状など</label>
+              <span class="badge required">必須</span>
+            </div>
+            <div class="form-input">
+              <textarea id="message-text" name="message" rows="6" placeholder="差し支えない範囲で、いつ頃からどのようなことでお困りか、またはご質問内容をご記入ください。" required></textarea>
+            </div>
+          </div>
+
+          <!-- プライバシーポリシー同意 -->
+          <div class="form-privacy">
+            <label class="checkbox-label">
+              <input type="checkbox" name="privacy_agree" required>
+              <span><a href="../to-patients/index.html#privacy" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意する</span>
+            </label>
+          </div>
+
+          <!-- 送信ボタン -->
+          <div class="form-submit">
+            <button type="submit" class="link-button reserve submit-btn">入力内容を送信する</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <a href="#form" class="page-top" id="js-pagetop">
+    <img src="../images/back-to-top.png" alt="ページトップへ戻る">
+  </a>
+
+  <footer>
+    <div class="wrapper footer-container">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <a href="../index.html"><img src="../images/footer-logo.png" alt="メンタルクリニック ケルプフォレスト"></a>
+        </div>
+        <ul class="footer-inner">
+          <li><a href="../index.html#medical">診療案内</a></li>
+          <li><a href="../index.html#hours">診療時間</a></li>
+          <li><a href="../features/index.html">当クリニックの特徴</a></li>
+          <li><a href="../to-patients/index.html#privacy">プライバシーポリシー</a></li>
+          <li><a href="#form-section" class="link-button reserve">お問合せ・ご予約</a></li>
+        </ul>
+      </div>
+      <p class="copyright"><small>&copy;202610 Kelp Forest</small></p>
+    </div>
+  </footer>
+</body>
+</html>
