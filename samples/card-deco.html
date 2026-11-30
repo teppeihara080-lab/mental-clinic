@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 1. 最優先の基本設定 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カード背景・ワンポイント装飾サンプル - MentalClinic KelpForest</title>
+
+  <!-- 2. 外部接続の事前準備 ＆ JSの先行ダウンロード（defer） -->
+  <script src="../js/common.js" defer></script>
+
+  <!-- 3. スタイルシート（外部フォント・ライブラリ → 自分のCSSの順） -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- この見本ページ専用の補助レイアウトスタイル -->
+  <style>
+    .sample-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .sample-tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--color-bg);
+      color: var(--color-main);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
+    .sample-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--color-main);
+    }
+  </style>
+
+  <!-- 4. ページ情報・ブラウザ制御 -->
+  <meta name="description" content="カード背景（.deco-card）と背景ワンポイント（.section-deco）の位置4方向・グラデーション違いを比較するためのデザイン見本ページです。">
+  <meta name="theme-color" content="#E6F0F5">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- 5. ファビコン -->
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+</head>
+
+<body id="sample-card">
+  <!-- ▼ ヘッダー -->
+  <header>
+    <div class="wrapper header-inner">
+      <div class="header-logo">
+        <a href="../index.html"><img src="../images/logo.png" alt="メンタルクリニック ケルプフォレスト"></a>
+      </div>
+      <nav class="global-nav">
+        <ul class="global-nav-list">
+          <li><a href="../index.html">トップへ戻る</a></li>
+          <li><a href="#pos-patterns">位置4パターン</a></li>
+          <li><a href="#fade-patterns">グラデーション違い</a></li>
+          <li><a href="#text-shift-patterns">本文右寄せパターン</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="menu-btn" aria-label="メニューを開く">
+        <img class="open-btn" src="../images/icon-menu-open.svg" alt="メニューを開く">
+        <img class="close-btn" src="../images/icon-menu-close.svg" alt="メニューを閉じる">
+      </button>
+    </div>
+  </header>
+
+  <!-- ▼ メインコンテンツ -->
+  <main>
+    <div class="page-header page-header--to-patients">
+      <div class="wrapper">
+        <h1 class="page-header-title">
+          <span class="en">Design Samples</span>
+          <span class="ja">カード背景・ワンポイント装飾の見本</span>
+        </h1>
+        <p class="page-header-lead">
+          行長を 42em に抑えた文章と「薄っすら白カード（.deco-card）＋背景ワンポイント（.section-deco）」の組み合わせ見本です。提出前に不要ならこのフォルダごと削除できます。
+        </p>
+      </div>
+    </div>
+
+    <div class="wrapper">
+      <!-- 1. 位置の4パターン（標準の円形ぼかし） -->
+      <section id="pos-patterns">
+        <h2 class="section-title">
+          <span class="en">4 Positions</span>
+          <span class="ja">位置の4パターン（標準：円形ぼかし）</span>
+        </h2>
+
+        <div class="sample-stack">
+          <!-- 左上 -->
+          <article class="deco-card section-deco deco-lt deco-bubble">
+            <span class="sample-tag">左上：deco-card section-deco deco-lt deco-bubble</span>
+            <div class="section-text">
+              <h3>1. 左上（deco-lt）に配置したイメージ</h3>
+              <p>
+                こころの疲れは目には見えにくく、体の不調よりも気づきにくいものです。左上にうっすら置くと、読み始めの目線にやわらかい彩りが添えられます。
+              </p>
+              <p>
+                少し文字の背後にかかるため、透過度を抑えた淡い素材や水彩の泡と相性が良い配置です。
+              </p>
+            </div>
+          </article>
+
+          <!-- 左下 -->
+          <article class="deco-card section-deco deco-lb deco-bubble">
+            <span class="sample-tag">左下：deco-card section-deco deco-lb deco-bubble</span>
+            <div class="section-text">
+              <h3>2. 左下（deco-lb）に配置したイメージ</h3>
+              <p>
+                読み終わりの余韻として左下に置くパターンです。見出し付近がすっきりするため、文章の入りやすさを保ちつつ画面の単調さを和らげます。
+              </p>
+              <p>
+                次のセクションを「右下」や「右上」にすると、スクロール時に自然なジグザグのリズムが生まれます。
+              </p>
+            </div>
+          </article>
+
+          <!-- 右上 -->
+          <article class="deco-card section-deco deco-rt deco-bubble">
+            <span class="sample-tag">右上：deco-card section-deco deco-rt deco-bubble</span>
+            <div class="section-text">
+              <h3>3. 右上（deco-rt）に配置したイメージ</h3>
+              <p>
+                PC表示で行長を 42em に抑えたとき、カード右上に生まれる余白を自然に埋めてくれる万能パターンです。文字とほとんど重ならないため可読性が高く保てます。
+              </p>
+              <p>
+                「スカスカ感」を消したいセクションにまず試しやすい配置です。
+              </p>
+            </div>
+          </article>
+
+          <!-- 右下 -->
+          <article class="deco-card section-deco deco-rb deco-bubble">
+            <span class="sample-tag">右下：deco-card section-deco deco-rb deco-bubble</span>
+            <div class="section-text">
+              <h3>4. 右下（deco-rb）に配置したイメージ</h3>
+              <p>
+                右上に次いでバランスが取りやすく、文字と被りにくい定番の配置です。右下にリンクボタンを置く場合は、ボタンの背景にふわっと馴染みます。
+              </p>
+              <p>
+                白カード背景と組み合わせると、余白が「意図的なゆとり」に見えやすくなります。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. グラデーション（マスク）の入れ方違い -->
+      <section id="fade-patterns">
+        <h2 class="section-title">
+          <span class="en">Mask Variations</span>
+          <span class="ja">グラデーション（ぼかし方）の比較</span>
+        </h2>
+
+        <div class="sample-stack">
+          <!-- 広めのふわっとフェード -->
+          <article class="deco-card section-deco deco-rb deco-fade-soft deco-bubble">
+            <span class="sample-tag">ふわっと薄め：deco-fade-soft（円形 18%→70% / opacity 0.20）</span>
+            <div class="section-text">
+              <h3>A. 広めのふわっとフェード（いちばん控えめ）</h3>
+              <p>
+                境界をかなり早い段階から透明にしていく指定です。「よく見るとうっすら背景がある」くらいの主張にとどめたいときに向いています。
+              </p>
+              <p class="sample-note">おすすめ用途：長文が多いページ（医師紹介・よくあるご質問など）</p>
+            </div>
+          </article>
+
+          <!-- 斜めリニアフェード -->
+          <article class="deco-card section-deco deco-rt deco-fade-diagonal deco-bubble">
+            <span class="sample-tag">斜めフェード：deco-fade-diagonal（隅から中央へ直線フェード）</span>
+            <div class="section-text">
+              <h3>B. 隅から斜めに消えるフェード（文字に被りにくい）</h3>
+              <p>
+                円形ではなく、カードの角から中央に向かって斜めに薄くなるグラデーションです。角に寄り添うような印象になり、テキスト領域へはみ出しにくくなります。
+              </p>
+              <p class="sample-note">おすすめ用途：4方向それぞれに対応済み（deco-lt / lb / rt / rb と組み合わせ可能）</p>
+            </div>
+          </article>
+
+          <!-- 少しはっきりめ -->
+          <article class="deco-card section-deco deco-rb deco-fade-clear deco-bubble">
+            <span class="sample-tag">やや明確：deco-fade-clear（円形 42%→78% / opacity 0.34）</span>
+            <div class="section-text">
+              <h3>C. やや存在感を残すフェード（白カード向け）</h3>
+              <p>
+                白カードの上だと標準の透明度（0.24）では少し淡く感じることがあります。モチーフの形をはっきり見せたいときや、後からイラスト素材を差し替えるときの基準になります。
+              </p>
+              <p class="sample-note">おすすめ用途：トップページの導入カード・ポイント強調エリア</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. 左側に背景ワンポイント＋PCでは本文を右へずらすパターン -->
+      <section id="text-shift-patterns">
+        <h2 class="section-title">
+          <span class="en">Left Deco + Right Text</span>
+          <span class="ja">左側に装飾＋本文を右へずらす見本（PC）</span>
+        </h2>
+
+        <div class="sample-stack">
+          <!-- 左上バブル＋本文右寄せ -->
+          <article class="deco-card section-deco deco-lt deco-text-right deco-fade-clear deco-bubble">
+            <span class="sample-tag">左上＋本文右寄せ：deco-card section-deco deco-lt deco-text-right deco-fade-clear deco-bubble</span>
+            <div class="section-text">
+              <h3>1. 左上バブル ＋ 本文を右へずらしたイメージ</h3>
+              <p>
+                PC画面では <code>padding-left: 260px</code> を効かせて、左側の装飾エリアと本文エリアをきれいに分けています。文字と重ならないため、背景モチーフをややはっきり（<code>deco-fade-clear</code>）見せても読みやすさが落ちません。
+              </p>
+              <p>
+                スマホ幅では自動で通常の左右余白に戻るため、狭い画面で窮屈になる心配もありません。
+              </p>
+            </div>
+          </article>
+
+          <!-- 左下バブル＋本文右寄せ（斜めフェード） -->
+          <article class="deco-card section-deco deco-lb deco-text-right deco-fade-diagonal deco-bubble">
+            <span class="sample-tag">左下＋本文右寄せ：deco-card section-deco deco-lb deco-text-right deco-fade-diagonal deco-bubble</span>
+            <div class="section-text">
+              <h3>2. 左下バブル ＋ 本文右寄せ（斜めフェード）</h3>
+              <p>
+                左下に斜めフェードで配置しつつ本文を右へずらすと、カード全体にゆったりとした空気感が生まれます。行長を 42em に抑えても、左の余白が装飾スペースとして活きるため「スカスカ感」が出にくくなります。
+              </p>
+            </div>
+          </article>
+
+          <!-- 交互配置の確認用（直後に右バブル＋通常左寄せを並べる） -->
+          <article class="deco-card section-deco deco-rb deco-fade-clear deco-bubble">
+            <span class="sample-tag">比較用（交互配置）：deco-card section-deco deco-rb deco-fade-clear deco-bubble</span>
+            <div class="section-text">
+              <h3>3. 交互に並べたときのリズム確認（右バブル＋通常左寄せ）</h3>
+              <p>
+                上の「左装飾＋本文右寄せ」のすぐ下に、通常の「右装飾＋本文左寄せ」を続けると、写真を使わなくても雑誌のような左右交互のレイアウトが作れます。
+              </p>
+              <p class="sample-note">※ コンセプト2段落や下層ページの解説ブロックを交互に見せたいときに相性抜群です</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ページトップへ戻るボタン -->
+  <a href="#sample-card" class="page-top" id="js-pagetop">
+    <img src="../images/back-to-top.png" alt="ページトップへ戻る">
+  </a>
+
+  <!-- ▼ フッター -->
+  <footer>
+    <div class="wrapper footer-container">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <a href="../index.html"><img src="../images/footer-logo.png" alt="メンタルクリニック ケルプフォレスト"></a>
+        </div>
+        <ul class="footer-inner">
+          <li><a href="../index.html">トップページへ戻る</a></li>
+        </ul>
+      </div>
+      <p class="copyright"><small>&copy;202610 Kelp Forest</small></p>
+    </div>
+  </footer>
+</body>
+</html>
