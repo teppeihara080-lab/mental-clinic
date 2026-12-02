@@ -5,6 +5,7 @@
 // ==========================================================================
 initPageTop();
 initMobileMenu();
+initHeaderScroll();
 
 /**
  * ページトップへ戻るボタンのスムーススクロール
@@ -49,4 +50,53 @@ function initMobileMenu() {
       globalNav.classList.remove('is-open');
     });
   });
+}
+
+/**
+ * スクロール方向に応じたヘッダーの自動表示・非表示
+ * 下スクロール時は隠して表示領域を広げ、上スクロール時に再表示する
+ */
+function initHeaderScroll() {
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  const globalNav = document.querySelector('.global-nav');
+  const HIDE_THRESHOLD = 100; // ページ最上部付近では隠さないためのしきい値(px)
+  const SCROLL_DELTA = 8;     // 数pxの揺れでチラつかないようにする遊び幅(px)
+  let lastScrollY = window.scrollY;
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const currentScrollY = window.scrollY;
+
+      // スマホのドロワーメニュー展開中は、閉じるボタンが消えないよう常に表示する
+      if (globalNav && globalNav.classList.contains('is-open')) {
+        header.classList.remove('is-hidden');
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      // ページ最上部付近（iOSのバウンスによる負の値を含む）では常に表示する
+      if (currentScrollY <= HIDE_THRESHOLD) {
+        header.classList.remove('is-hidden');
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      // わずかなスクロール量では切り替えず、チラつきを防ぐ
+      if (Math.abs(currentScrollY - lastScrollY) < SCROLL_DELTA) return;
+
+      if (currentScrollY > lastScrollY) {
+        // 下方向へスクロール → ヘッダーを隠す
+        header.classList.add('is-hidden');
+      } else {
+        // 上方向へスクロール → ヘッダーを再表示する
+        header.classList.remove('is-hidden');
+      }
+
+      lastScrollY = currentScrollY;
+    },
+    { passive: true }
+  );
 }
